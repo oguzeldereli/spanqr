@@ -1,6 +1,6 @@
 # spanqr: agent notes
 
-A fast, robust orthonormal basis for the column span of a tall fp32 matrix on
+A fast orthonormal basis for the column span of a tall fp32 matrix on
 consumer GPUs: `from orth import orth; Q = orth(X)` gives `Q` with
 `Q^T Q = I` and `span(Q) = span(X)`, as a drop-in replacement for
 `torch.linalg.qr(X)[0]` in the TTF optimizer (ttf-ternary), where it is used
@@ -31,7 +31,7 @@ Newton-Schulz polish).
 
 ## Invariants to preserve
 
-- Robustness first: badly conditioned, rank-deficient, and zero inputs must
+- Degenerate inputs first: badly conditioned, rank-deficient, and zero inputs must
   still return an orthonormal basis of the right span (the check suite's
   synthetic cases reach condition numbers of 1e14).
 - Deterministic, no host synchronizations in the hot path, input untouched.
